@@ -1,0 +1,1 @@
+Arrival hold rules: transit 4 minutes; terminal destination 10 minutes.
