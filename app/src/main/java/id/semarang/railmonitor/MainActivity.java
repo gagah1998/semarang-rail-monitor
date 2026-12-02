@@ -128,7 +128,7 @@ public class MainActivity extends Activity {
                     requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_NOTIFICATIONS);
                 } else {
                     createNotificationChannel();
-                    showTestNotification();
+                    showActivationNotification();
                     if (web != null) web.post(() -> web.evaluateJavascript("scheduleDeviceNotifications()", null));
                     openExactAlarmSettings();
                 }
