@@ -38,6 +38,27 @@ public class MainActivity extends Activity {
         setContentView(web);
     }
 
+    private void openExactAlarmSettings() {
+        if (Build.VERSION.SDK_INT >= 31) {
+            AlarmManager am = (AlarmManager) getSystemService(ALARM_SERVICE);
+            if (!am.canScheduleExactAlarms()) {
+                try {
+                    Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+                    intent.setData(Uri.parse("package:" + getPackageName()));
+                    startActivity(intent);
+                } catch (Exception ignored) {
+                    Toast.makeText(this, "Izinkan alarm dan pengingat di Pengaturan Android", Toast.LENGTH_LONG).show();
+                }
+            }
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_NOTIFICATIONS) openExactAlarmSettings();
+    }
+
     private class RailBridge {
         @JavascriptInterface
         public void enableNotifications() {
@@ -45,20 +66,10 @@ public class MainActivity extends Activity {
                 if (Build.VERSION.SDK_INT >= 33 &&
                     checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                     requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_NOTIFICATIONS);
+                } else {
+                    openExactAlarmSettings();
                 }
-                if (Build.VERSION.SDK_INT >= 31) {
-                    AlarmManager am = (AlarmManager) getSystemService(ALARM_SERVICE);
-                    if (!am.canScheduleExactAlarms()) {
-                        try {
-                            Intent intent = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
-                            intent.setData(Uri.parse("package:" + getPackageName()));
-                            startActivity(intent);
-                        } catch (Exception ignored) {
-                            Toast.makeText(MainActivity.this, "Izinkan alarm dan pengingat di Pengaturan Android", Toast.LENGTH_LONG).show();
-                        }
-                    }
-                }
-                Toast.makeText(MainActivity.this, "Pengaturan notifikasi dibuka. Izinkan agar pengingat berfungsi.", Toast.LENGTH_LONG).show();
+                Toast.makeText(MainActivity.this, "Aktifkan izin notifikasi agar pengingat berfungsi.", Toast.LENGTH_LONG).show();
             });
         }
 
