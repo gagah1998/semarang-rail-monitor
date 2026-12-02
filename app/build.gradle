@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace 'id.sem arang.railmonitor'.replace(" ", "")
+    namespace 'id.semarang.railmonitor'
     compileSdk 35
 
     defaultConfig {
