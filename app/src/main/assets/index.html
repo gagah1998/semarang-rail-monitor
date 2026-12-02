@@ -23,12 +23,103 @@ footer{text-align:center;color:#718096;font-size:10px;margin:28px 0 4px}
 <div class="section-label">Jadwal akan datang hari ini</div><section id="upcoming" class="empty">Belum ada data jadwal untuk ditampilkan.</section>
 <footer>Love, made by anak SR yang sering OD</footer>
 <script>
-const schedules={poncol:[],tawang:[]};let station='poncol';
+const schedules={
+poncol:[
+["04:02","Jayabaya KA 92","Pasar Senen → Surabaya Pasarturi",false],
+["06:59","Kedung Sepur KA 512","Weleri → Ngrombo",false],
+["07:28","Kaligung KA 252","Brebes → Semarang Poncol",true],
+["07:35","Blora Jaya KA 275F","Cepu → Semarang Poncol",true],
+["07:44","Joglosemarkerto KA 233","Solo Balapan → Tegal",false],
+["08:01","Ciremai KA 205","Semarang Tawang → Cikampek",false],
+["09:36","Kamandaka KA 228","Tegal → Semarang Tawang",false],
+["10:25","Ambarawa KA 303","Surabaya Pasarturi → Semarang Poncol",true],
+["10:57","Kamandaka KA 229","Semarang Tawang → Tegal",false],
+["12:12","Kedung Sepur KA 511","Ngrombo → Weleri",false],
+["13:33","Kaligung KA 254","Cirebon Prujakan → Semarang Poncol",true],
+["14:46","Joglosemarkerto KA 238","Tegal → Solo Balapan",false],
+["15:22","Kaligung KA 250","Brebes → Semarang Poncol",true],
+["15:45","Kedung Sepur KA 514","Weleri → Ngrombo",false],
+["16:10","Airlangga KA 306","Pasar Senen → Surabaya Pasarturi",false],
+["16:30","Airlangga KA 305","Surabaya Pasarturi → Pasar Senen",false],
+["16:34","Dharmawangsa KA 180","Pasar Senen → Surabaya Pasarturi",false],
+["17:02","Matarmaja KA 287","Malang → Pasar Senen",false],
+["17:52","Ambarawa KA 273","Surabaya Pasarturi → Semarang Poncol",true],
+["18:02","Matarmaja KA 288","Pasar Senen → Malang",false],
+["19:07","Kamandaka KA 237","Semarang Tawang → Tegal",false],
+["19:58","Jayabaya KA 91","Surabaya Pasarturi → Pasar Senen",false],
+["20:10","Kaligung KA 256","Tegal → Semarang Poncol",true],
+["20:42","Kamandaka KA 242","Tegal → Semarang Tawang",false],
+["23:20","Kaligung Fakultatif KA 258F","Tegal → Semarang Poncol",true],
+["00:15","Ciremai KA 206","Cikampek → Semarang Tawang",false],
+["02:06","Tawang Jaya KA 302","Pasar Senen → Semarang Poncol",true],
+["02:25","Kertajaya KA 295","Surabaya Pasarturi → Pasar Senen",false],
+["02:59","Dharmawangsa KA 179","Surabaya Pasarturi → Pasar Senen",false]
+].map(x=>({time:x[0],name:x[1],route:x[2],final:x[3]})),
+tawang:[
+["04:21","Harina KA 98","Cikampek → Surabaya Pasarturi",false],
+["04:38","Muria KA 22","Gambir → Semarang Tawang",true],
+["04:53","Argo Anjasmoro KA 36","Gambir → Surabaya Pasarturi",false],
+["05:33","Tawangjaya Premium KA 214","Pasar Senen → Semarang Tawang",true],
+["07:23","Blora Jaya KA 275F","Cepu → Semarang Poncol",false],
+["07:36","Joglosemarkerto KA 233","Solo Balapan → Tegal",false],
+["08:36","Ambarawa KA 274","Semarang Poncol → Surabaya Pasarturi",false],
+["09:23","Harina KA 101","Surabaya Pasarturi → Cikampek",false],
+["09:46","Kamandaka KA 228","Tegal → Semarang Tawang",true],
+["10:14","Ambarawa KA 303","Surabaya Pasarturi → Semarang Poncol",false],
+["10:26","Sembrani KA 55","Surabaya Pasarturi → Gambir",false],
+["10:55","Brawijaya KA 54","Gambir → Malang",false],
+["11:09","Argo Bromo Anggrek KA 1","Surabaya Pasarturi → Gambir",false],
+["11:25","Banyubiru KA 337F","Solo Balapan → Semarang Tawang",true],
+["11:30","Tawangjaya Premium KA 212","Pasar Senen → Semarang Tawang",true],
+["11:41","Ambarawa KA 304","Semarang Poncol → Surabaya Pasarturi",false],
+["11:50","Muria KA 26","Gambir → Semarang Tawang",true],
+["12:38","Muria KA 20","Gambir → Semarang Tawang",true],
+["12:54","Argo Bromo Anggrek KA 2","Gambir → Surabaya Pasarturi",false],
+["13:13","Argo Anjasmoro KA 35","Surabaya Pasarturi → Gambir",false],
+["13:36","Pandawa KA 281","Solo Balapan → Semarang Tawang",true],
+["13:46","Sembrani KA 56","Gambir → Surabaya Pasarturi",false],
+["14:29","Pandalungan KA 46","Gambir → Surabaya Pasarturi",false],
+["14:58","Joglosemarkerto KA 238","Tegal → Solo Balapan",false],
+["15:17","Gunungjati KA 118","Gambir → Semarang Tawang",true],
+["15:24","Pandalungan KA 45","Surabaya Pasarturi → Gambir",false],
+["15:58","Harina KA 102","Cikampek → Surabaya Pasarturi",false],
+["17:39","Ambarawa KA 273","Surabaya Pasarturi → Semarang Poncol",false],
+["17:52","Muria KA 24","Gambir → Semarang Tawang",true],
+["18:01","Brawijaya KA 53","Malang → Gambir",false],
+["18:20","Blambangan KA 146","Pasar Senen → Surabaya Pasarturi",false],
+["18:37","Gumarang KA 177","Surabaya Pasarturi → Pasar Senen",false],
+["18:50","Joglosemarkerto KA 235","Solo Balapan → Semarang Tawang",true],
+["19:07","Menoreh KA 210","Pasar Senen → Semarang Tawang",true],
+["19:30","Brantas KA 151","Blitar → Pasar Senen",false],
+["19:42","Blora Jaya KA 276F","Semarang Poncol → Cepu",false],
+["19:54","Majapahit KA 286","Pasar Senen → Malang",false],
+["20:23","Banyubiru KA 259F","Solo Balapan → Semarang Tawang",true],
+["20:55","Kamandaka KA 242","Tegal → Semarang Tawang",true],
+["21:25","Pandawa KA 341","Solo Balapan → Semarang Tawang",true],
+["21:20","Joglosemarkerto KA 232","Tegal → Solo Balapan",false],
+["21:38","Harina KA 97","Surabaya Pasarturi → Cikampek",false],
+["21:43","Brantas KA 152","Pasar Senen → Blitar",false],
+["21:55","Muria KA 18","Gambir → Semarang Tawang",true],
+["22:56","Brawijaya KA 52","Gambir → Malang",false],
+["23:01","Pandalungan KA 41","Surabaya Pasarturi → Gambir",false],
+["23:25","Argo Bromo Anggrek KA 3","Surabaya Pasarturi → Gambir",false],
+["23:41","Sembrani KA 58","Gambir → Surabaya Pasarturi",false],
+["00:25","Ciremai KA 206","Cikampek → Semarang Tawang",true],
+["00:45","Sembrani KA 57","Surabaya Pasarturi → Gambir",false],
+["00:49","Argo Bromo Anggrek KA 4","Gambir → Surabaya Pasarturi",false],
+["01:04","Majapahit KA 285","Malang → Pasar Senen",false],
+["01:30","Muria KA 28","Gambir → Semarang Tawang",true],
+["01:41","Blambangan KA 145","Surabaya Pasarturi → Pasar Senen",false],
+["02:19","Pandalungan KA 42","Gambir → Surabaya Pasarturi",false],
+["03:13","Brawijaya KA 51","Malang → Gambir",false],
+["03:20","Gumarang KA 178","Pasar Senen → Surabaya Pasarturi",false]
+].map(x=>({time:x[0],name:x[1],route:x[2],final:x[3]}))
+};let station='poncol';
 const tz='Asia/Jakarta';
 function nowParts(){const d=new Date();return {date:new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(d),time:new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d)}}
 function tick(){const p=nowParts();document.getElementById('clock').textContent=p.time;document.getElementById('date').textContent=new Intl.DateTimeFormat('id-ID',{timeZone:tz,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())+' · WIB';render()}
-function render(){const p=nowParts();const now=new Date(p.date+'T'+p.time+':00+07:00');const rows=(schedules[station]||[]).filter(x=>new Date(p.date+'T'+x.time+':00+07:00')>now).sort((a,b)=>a.time.localeCompare(b.time));const f=document.getElementById('featured'),u=document.getElementById('upcoming');if(!rows.length){f.className='empty';f.innerHTML='<strong>Jadwal belum tersedia</strong>Belum ada data kedatangan terverifikasi untuk '+(station==='poncol'?'Semarang Poncol':'Semarang Tawang')+'.';u.className='empty';u.textContent='Jadwal akan muncul di sini setelah data resmi dimasukkan.';return}
-const first=rows[0];const diff=Math.max(0,Math.floor((new Date(p.date+'T'+first.time+':00+07:00')-now)/1000));const cd=String(Math.floor(diff/3600)).padStart(2,'0')+':'+String(Math.floor(diff%3600/60)).padStart(2,'0')+':'+String(diff%60).padStart(2,'0');f.className='feature';f.innerHTML='<div class="feature-top"><span class="badge">AKAN DATANG</span><span class="count">'+cd+'</span></div><div class="train">'+esc(first.name)+'</div><div class="route">'+esc(first.route||'')+'</div><div class="arrival">'+first.time+'</div><div class="route">'+(first.final?'TUJUAN AKHIR':'TRANSIT')+'</div>';u.className='list';u.innerHTML=rows.slice(1).map(x=>'<div class="item"><div><div class="item-name">'+esc(x.name)+'</div><div class="item-route">'+esc(x.route||'')+' · '+(x.final?'TUJUAN AKHIR':'TRANSIT')+'</div></div><div><div class="item-time">'+x.time+'</div></div></div>').join('')||'<div class="empty">Tidak ada jadwal berikutnya hari ini.</div>'}
+function render(){const p=nowParts();const now=new Date(p.date+'T'+p.time+':00+07:00');const rows=(schedules[station]||[]).map(x=>{let d=p.date;let dt=new Date(d+'T'+x.time+':00+07:00');if(dt<=now){const tomorrow=new Date(now.getTime()+86400000);d=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).format(tomorrow);dt=new Date(d+'T'+x.time+':00+07:00');}return {...x,dt};}).sort((a,b)=>a.dt-b.dt);const f=document.getElementById('featured'),u=document.getElementById('upcoming');if(!rows.length){f.className='empty';f.innerHTML='<strong>Jadwal belum tersedia</strong>Belum ada data kedatangan terverifikasi untuk '+(station==='poncol'?'Semarang Poncol':'Semarang Tawang')+'.';u.className='empty';u.textContent='Jadwal akan muncul di sini setelah data resmi dimasukkan.';return}
+const first=rows[0];const diff=Math.max(0,Math.floor((first.dt-now)/1000));const cd=String(Math.floor(diff/3600)).padStart(2,'0')+':'+String(Math.floor(diff%3600/60)).padStart(2,'0')+':'+String(diff%60).padStart(2,'0');f.className='feature';f.innerHTML='<div class="feature-top"><span class="badge">AKAN DATANG</span><span class="count">'+cd+'</span></div><div class="train">'+esc(first.name)+'</div><div class="route">'+esc(first.route||'')+'</div><div class="arrival">'+first.time+'</div><div class="route">'+(first.final?'TUJUAN AKHIR':'TRANSIT')+'</div>';u.className='list';u.innerHTML=rows.slice(1).map(x=>'<div class="item"><div><div class="item-name">'+esc(x.name)+'</div><div class="item-route">'+esc(x.route||'')+' · '+(x.final?'TUJUAN AKHIR':'TRANSIT')+'</div></div><div><div class="item-time">'+x.time+'</div></div></div>').join('')||'<div class="empty">Tidak ada jadwal berikutnya hari ini.</div>'}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{station=b.dataset.station;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()}));
 tick();setInterval(tick,1000);
