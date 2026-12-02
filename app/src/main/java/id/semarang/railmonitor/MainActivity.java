@@ -62,7 +62,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void showTestNotification() {
+    private void showActivationNotification() {
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
         NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
@@ -81,8 +81,8 @@ public class MainActivity extends Activity {
             ? new Notification.Builder(this, CHANNEL_ID) : new Notification.Builder(this);
         Notification notification = builder
             .setSmallIcon(android.R.drawable.ic_dialog_info)
-            .setContentTitle("Notifikasi Semarang Rail Monitor aktif")
-            .setContentText("Pengingat kedatangan kereta sudah diaktifkan.")
+            .setContentTitle("Pengingat kedatangan aktif")
+            .setContentText("Siap! Kami akan mengingatkan 2 menit sebelum dan saat jadwal kereta tiba.")
             .setAutoCancel(true)
             .setPriority(Notification.PRIORITY_HIGH)
             .build();
@@ -110,7 +110,7 @@ public class MainActivity extends Activity {
         if (requestCode == REQUEST_NOTIFICATIONS) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 createNotificationChannel();
-                showTestNotification();
+                showActivationNotification();
                 if (web != null) web.post(() -> web.evaluateJavascript("scheduleDeviceNotifications()", null));
                 openExactAlarmSettings();
             } else {
@@ -139,31 +139,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void scheduleNotifications(String json) {
             try {
-                JSONArray jobs = new JSONArray(json);
-                AlarmManager am = (AlarmManager) getSystemService(ALARM_SERVICE);
-                long now = System.currentTimeMillis();
-                for (int i = 0; i < jobs.length(); i++) {
-                    JSONObject job = jobs.getJSONObject(i);
-                    long at = job.getLong("at");
-                    if (at <= now + 5000) continue;
-                    String kind = job.getString("kind");
-                    String train = job.getString("train");
-                    String station = job.getString("station");
-                    String key = kind + "|" + train + "|" + station + "|" + at;
-                    int requestCode = key.hashCode() & 0x7fffffff;
-                    Intent intent = new Intent(MainActivity.this, ArrivalNotificationReceiver.class);
-                    intent.putExtra("kind", kind);
-                    intent.putExtra("train", train);
-                    intent.putExtra("station", station);
-                    intent.putExtra("notification_id", requestCode);
-                    PendingIntent pending = PendingIntent.getBroadcast(MainActivity.this, requestCode, intent,
-                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-                    if (Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()) {
-                        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending);
-                    } else {
-                        am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending);
-                    }
-                }
+                getSharedPreferences("rail_monitor", MODE_PRIVATE).edit().putString("pending_jobs", json).apply();
+                ArrivalAlarmScheduler.schedule(MainActivity.this, json);
             } catch (Exception e) {
                 android.util.Log.e("RailMonitor", "Gagal menjadwalkan notifikasi", e);
             }
