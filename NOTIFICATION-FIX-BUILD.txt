@@ -1,0 +1,1 @@
+Rebuild after notification permission and activation-test improvements.
