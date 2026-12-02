@@ -1,0 +1,1 @@
+Launcher icon now uses the same square vector emblem as the app header. The artwork is kept square and is not stretched.
