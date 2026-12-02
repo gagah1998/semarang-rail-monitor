@@ -43,6 +43,15 @@ public class MainActivity extends Activity {
         setContentView(web);
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Rebuild alarms after returning from Android notification/exact-alarm settings.
+        if (web != null) {
+            web.postDelayed(() -> web.evaluateJavascript("if (typeof scheduleDeviceNotifications === 'function') scheduleDeviceNotifications();", null), 700);
+        }
+    }
+
     private void createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= 26) {
             NotificationManager manager = getSystemService(NotificationManager.class);
@@ -57,6 +66,17 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
         NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        if (!manager.areNotificationsEnabled()) {
+            Toast.makeText(this, "Notifikasi aplikasi diblokir. Aktifkan di Pengaturan > Notifikasi aplikasi.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationChannel activeChannel = manager.getNotificationChannel(CHANNEL_ID);
+            if (activeChannel == null || activeChannel.getImportance() == NotificationManager.IMPORTANCE_NONE) {
+                Toast.makeText(this, "Kanal notifikasi Kedatangan Kereta sedang diblokir. Aktifkan di pengaturan notifikasi aplikasi.", Toast.LENGTH_LONG).show();
+                return;
+            }
+        }
         Notification.Builder builder = Build.VERSION.SDK_INT >= 26
             ? new Notification.Builder(this, CHANNEL_ID) : new Notification.Builder(this);
         Notification notification = builder
