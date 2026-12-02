@@ -2,13 +2,18 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f18">
 <title>Semarang Rail Monitor</title>
 <style>
 :root{color-scheme:dark;--bg:#07101f;--panel:#172338;--muted:#9aa8bd;--green:#35d58b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fb;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:18px 16px 28px}
-.brand{font-size:12px;font-weight:800;letter-spacing:.6px;color:#aab8cb;margin:2px 2px 3px}.page-title{font-size:25px;font-weight:850;margin:0 2px 18px}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:#f4f7fb;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.app-header{position:relative;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top, 0px) + 16px) 16px 10px;border-bottom:1px solid #18263a}
+.brand{font-size:12px;font-weight:800;letter-spacing:.6px;color:#aab8cb;margin:0 2px 5px}.page-title{font-size:25px;font-weight:850;margin:0 2px 0;line-height:1.2}
+.content{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 16px 28px}
+.content::-webkit-scrollbar{display:none}
 .clock-card{background:var(--panel);border-radius:17px;padding:18px 20px;margin-bottom:20px}.clock-label{font-size:12px;color:var(--muted)}.clock{font-size:34px;font-weight:850;margin:8px 0 5px;font-variant-numeric:tabular-nums}.date{font-size:13px;color:var(--muted)}
 .tabs{display:flex;gap:8px;margin:0 0 22px}.tab{flex:1;border:0;border-radius:28px;padding:13px 8px;background:transparent;color:#aab7c9;font-weight:750;font-size:14px}.tab.active{background:#29364c;color:#fff}
 .section-title{font-size:16px;font-weight:850;margin:20px 2px 13px}
@@ -20,16 +25,20 @@
 .item-route{font-size:11px;color:var(--muted);line-height:1.35;margin-top:5px}.status{display:inline-block;margin-top:12px}.feature-divider{height:1px;background:#3a4960;margin:20px 0 17px}.arrival-label{font-size:12px;color:var(--muted)}.arrival{font-size:34px;font-weight:900;margin:8px 0 10px;font-variant-numeric:tabular-nums}.countdown{font-size:14px;font-weight:900;color:#5be2b0}
 .empty{border:1px dashed #34445a;border-radius:16px;padding:24px 18px;text-align:center;color:var(--muted);line-height:1.55}.empty strong{display:block;color:#f4f7fb;font-size:14px;margin-bottom:6px}
 .more-button{width:100%;border:1px solid #34445a;background:#172338;color:#f4f7fb;border-radius:14px;padding:14px 16px;font-size:14px;font-weight:850;text-align:center;margin:0 0 12px}.more-button:active{background:#29364c}.list{display:flex;flex-direction:column;gap:11px}[hidden]{display:none!important}.item{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:16px;padding:16px 15px;min-height:94px}.item-time{font-size:25px;font-weight:900;min-width:82px}.item-main{flex:1;min-width:0}.item-name{font-weight:850;font-size:17px}.item-number{font-size:12px;color:var(--muted);margin-top:4px}.item-status{display:inline-block;font-size:11px;padding:5px 10px;margin-top:7px}.item-arrow{font-size:25px;color:#9aabc1}
-footer{text-align:center;color:#718096;font-size:11px;margin:28px 0 4px}
+.data-note{font-size:12px;line-height:1.55;color:#c2cede;background:#101b2d;border:1px solid #2b3b52;border-radius:13px;padding:13px 14px;margin:26px 0 0;text-align:left}
+.data-note strong{font-weight:850}
+footer{text-align:center;color:#718096;font-size:11px;margin:16px 0 4px}
 </style>
 </head>
 <body>
-<div class="brand">SEMARANG RAIL MONITOR</div><h1 class="page-title">Kedatangan Kereta</h1>
+<header class="app-header"><div class="brand">SEMARANG RAIL MONITOR</div><h1 class="page-title">Kedatangan Kereta</h1></header>
+<main class="content">
 <section class="clock-card"><div class="clock-label">WAKTU SEKARANG · WIB</div><div id="clock" class="clock">--:--:--</div><div id="date" class="date">WIB</div></section>
 <button type="button" class="more-button" id="notificationButton" style="margin:-8px 0 18px">Aktifkan notifikasi kedatangan</button><div id="notificationHint" style="font-size:11px;color:var(--muted);margin:-10px 2px 18px">Pengingat 2 menit sebelum dan saat jadwal tiba</div><nav class="tabs"><button class="tab active" data-station="poncol">Semarang Poncol</button><button class="tab" data-station="tawang">Semarang Tawang</button></nav>
 <div class="section-title">KERETA BERIKUTNYA</div><section id="featured" class="empty"><strong>Jadwal belum dimuat</strong>Data kedatangan perlu dimasukkan terlebih dahulu.</section>
 <div class="section-title">JADWAL KEDATANGAN SELANJUTNYA</div><section id="upcoming" class="empty">Belum ada data jadwal untuk ditampilkan.</section>
-<footer>Love, made by anak SR yang sering OD</footer>
+<div class="data-note"><strong>CATATAN JADWAL: Data perjalanan mengacu pada Gapeka 2026. Waktu yang ditampilkan adalah jadwal rencana, bukan posisi kereta secara real-time. Kedatangan aktual dapat lebih cepat atau lebih lambat karena kondisi operasional di perjalanan.</strong></div><footer>Love, made by anak SR yang sering OD</footer>
+</main>
 <script>
 const schedules={
 poncol:[
