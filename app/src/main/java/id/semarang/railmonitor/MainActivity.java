@@ -4,6 +4,9 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -22,12 +25,14 @@ import org.json.JSONObject;
 public class MainActivity extends Activity {
     private static final int REQUEST_NOTIFICATIONS = 41;
     private WebView web;
+    private static final String CHANNEL_ID = "train_arrivals";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         getWindow().setStatusBarColor(Color.rgb(10, 15, 24));
         getWindow().setNavigationBarColor(Color.rgb(10, 15, 24));
+        createNotificationChannel();
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(10, 15, 24));
         WebSettings settings = web.getSettings();
@@ -36,6 +41,32 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new RailBridge(), "AndroidRail");
         web.loadUrl("file:///android_asset/index.html");
         setContentView(web);
+    }
+
+    private void createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationManager manager = getSystemService(NotificationManager.class);
+            NotificationChannel channel = new NotificationChannel(CHANNEL_ID, "Kedatangan Kereta", NotificationManager.IMPORTANCE_HIGH);
+            channel.setDescription("Pengingat dua menit sebelum dan saat jadwal kedatangan kereta");
+            channel.enableVibration(true);
+            manager.createNotificationChannel(channel);
+        }
+    }
+
+    private void showTestNotification() {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;
+        NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        Notification.Builder builder = Build.VERSION.SDK_INT >= 26
+            ? new Notification.Builder(this, CHANNEL_ID) : new Notification.Builder(this);
+        Notification notification = builder
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle("Notifikasi Semarang Rail Monitor aktif")
+            .setContentText("Pengingat kedatangan kereta sudah diaktifkan.")
+            .setAutoCancel(true)
+            .setPriority(Notification.PRIORITY_HIGH)
+            .build();
+        manager.notify(9001, notification);
     }
 
     private void openExactAlarmSettings() {
@@ -56,7 +87,16 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        if (requestCode == REQUEST_NOTIFICATIONS) openExactAlarmSettings();
+        if (requestCode == REQUEST_NOTIFICATIONS) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                createNotificationChannel();
+                showTestNotification();
+                if (web != null) web.post(() -> web.evaluateJavascript("scheduleDeviceNotifications()", null));
+                openExactAlarmSettings();
+            } else {
+                Toast.makeText(this, "Izin notifikasi belum diberikan. Aktifkan dari Pengaturan aplikasi.", Toast.LENGTH_LONG).show();
+            }
+        }
     }
 
     private class RailBridge {
@@ -67,9 +107,12 @@ public class MainActivity extends Activity {
                     checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                     requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_NOTIFICATIONS);
                 } else {
+                    createNotificationChannel();
+                    showTestNotification();
+                    if (web != null) web.post(() -> web.evaluateJavascript("scheduleDeviceNotifications()", null));
                     openExactAlarmSettings();
                 }
-                Toast.makeText(MainActivity.this, "Aktifkan izin notifikasi agar pengingat berfungsi.", Toast.LENGTH_LONG).show();
+                Toast.makeText(MainActivity.this, "Memeriksa izin notifikasi dan mengaktifkan pengingat.", Toast.LENGTH_LONG).show();
             });
         }
 
