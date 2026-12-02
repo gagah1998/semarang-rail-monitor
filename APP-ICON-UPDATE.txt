@@ -1,0 +1,1 @@
+App display name and custom launcher icon have been configured.
