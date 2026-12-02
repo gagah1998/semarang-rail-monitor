@@ -1,0 +1,1 @@
+Notification fix: re-check channel/app notification permission and reschedule alarms whenever the app resumes from Android settings. Verify using the in-app test notification button.
