@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 190">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b6ff65"/><stop offset=".5" stop-color="#42e58b"/><stop offset="1" stop-color="#00a75f"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cfe7dc"/></linearGradient></defs>
+<path d="M48 92C80 15 230 8 344 35" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/>
+<path d="M63 112C96 35 242 24 355 43" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round"/>
+<text x="74" y="130" font-family="Arial,sans-serif" font-size="112" font-weight="900" font-style="italic" letter-spacing="-8" fill="url(#w)">SR</text>
+<text x="285" y="130" font-family="Arial,sans-serif" font-size="105" font-weight="900" font-style="italic" letter-spacing="-6" fill="url(#g)">Joss!</text>
+<path d="M540 43h65c24 0 40 12 53 33l23 39h-31l-19-27h-91z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+<path d="M554 55h45c12 0 22 6 29 17l9 14h-83z" fill="#8de8c1"/>
+<path d="M530 123h152" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<path d="M42 151h638" stroke="url(#g)" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+</svg>
