@@ -11,7 +11,13 @@
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
 body{background:var(--bg);color:#f4f7fb;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .app-header{position:relative;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top, 0px) + 16px) 16px 10px;border-bottom:1px solid #18263a}
-.header-logo{display:block;width:100%;max-width:360px;height:auto;max-height:78px;object-fit:contain;object-position:left center;margin:0 auto}
+.brand{display:flex;align-items:center;gap:11px;width:100%;max-width:360px;margin:0 auto;height:78px}
+.brand-mark{width:70px;height:70px;flex:0 0 70px;display:block}
+.brand-mark svg{display:block;width:100%;height:100%}
+.brand-copy{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.brand-name{font-size:21px;line-height:1.12;font-weight:850;letter-spacing:-.5px;color:#f6f8fc;white-space:nowrap}
+.brand-name span{display:block;color:#f18a24;font-size:22px}
+.brand-subtitle{font-size:9px;line-height:1.3;color:#b4c4d8;margin-top:5px;letter-spacing:.05px}
 .content{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 16px 28px}
 .content::-webkit-scrollbar{display:none}
 .clock-card{background:var(--panel);border-radius:17px;padding:18px 20px;margin-bottom:20px}.clock-label{font-size:12px;color:var(--muted)}.clock{font-size:34px;font-weight:850;margin:8px 0 5px;font-variant-numeric:tabular-nums}.date{font-size:13px;color:var(--muted)}
@@ -31,7 +37,17 @@ footer{text-align:center;color:#718096;font-size:11px;margin:16px 0 4px}
 </style>
 </head>
 <body>
-<header class="app-header"><img class="header-logo" src="semarang-rail-logo.svg" alt="Semarang Rail Monitor — Pantauan Kedatangan Kereta Poncol dan Tawang"></header>
+<header class="app-header"><div class="brand">
+<div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+<rect width="108" height="108" rx="20" fill="#0b1b32"/>
+<path d="M10 62V48l15-13 15-11q4-3 11-3h26q8 0 14 10l7 14v20H10Z" fill="#f7fafd"/>
+<path d="M22 42 42 27h9v21H17zM56 27h19q6 0 10 8l6 13H56z" fill="#17395d"/>
+<path d="M10 55h88v9H10z" fill="#dce8f4"/>
+<path d="M9 67q43-9 90 0v6q-46-8-90 3z" fill="#f18a24"/>
+<g fill="#0b1b32"><circle cx="28" cy="69" r="6"/><circle cx="54" cy="69" r="6"/><circle cx="81" cy="69" r="6"/></g>
+<path d="M12 85h84v4H12zM18 89l4 7h3l-4-7zm21 0 4 7h3l-4-7zm23 0 4 7h3l-4-7zm22 0 4 7h3l-4-7z" fill="#78a4c9"/>
+</svg></div>
+<div class="brand-copy"><div class="brand-name">Semarang<span>Rail Monitor</span></div><div class="brand-subtitle">PANTAUAN KEDATANGAN KERETA<br>PONCOL &amp; TAWANG</div></div></div></header>
 <main class="content">
 <section class="clock-card"><div class="clock-label">WAKTU SEKARANG · WIB</div><div id="clock" class="clock">--:--:--</div><div id="date" class="date">WIB</div></section>
 <button type="button" class="more-button" id="notificationButton" style="margin:-8px 0 18px">Aktifkan notifikasi kedatangan</button><div id="notificationHint" style="font-size:11px;color:var(--muted);margin:-10px 2px 18px">Pengingat 2 menit sebelum dan saat jadwal tiba.</div><nav class="tabs"><button class="tab active" data-station="poncol">Semarang Poncol</button><button class="tab" data-station="tawang">Semarang Tawang</button></nav>
@@ -139,7 +155,31 @@ tawang:[
 const tz='Asia/Jakarta';
 function nowParts(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t)?.value||'00';return {hour:+g('hour'),minute:+g('minute'),second:+g('second')}}
 function tick(){const p=nowParts();document.getElementById('clock').textContent=[p.hour,p.minute,p.second].map(v=>String(v).padStart(2,'0')).join(':');document.getElementById('date').textContent=new Intl.DateTimeFormat('id-ID',{timeZone:tz,day:'numeric',month:'long',year:'numeric'}).format(new Date());render()}
-function scheduleDeviceNotifications(){if(!window.AndroidRail||!AndroidRail.scheduleNotifications)return;const now=Date.now(),parts=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const val=t=>parts.find(x=>x.type===t)?.value;const day=val('year')+'-'+val('month')+'-'+val('day');const jobs=[];for(const key of ['poncol','tawang']){for(const x of schedules[key]){const at=Date.parse(day+'T'+x.time+':00+07:00');const target=at<=now?at+86400000:at;if(target>now&&target<=now+86400000){const stationName=key==='poncol'?'Semarang Poncol':'Semarang Tawang';jobs.push({at:target-120000,kind:'soon',train:x.name,station:stationName});jobs.push({at:target,kind:'arrived',train:x.name,station:stationName});}}}AndroidRail.scheduleNotifications(JSON.stringify(jobs));}
+let lastSchedulePayload='';
+function scheduleDeviceNotifications(){
+ if(!window.AndroidRail||!AndroidRail.scheduleNotifications)return;
+ const now=Date.now();
+ const parts=new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const val=t=>parts.find(x=>x.type===t)?.value;
+ const year=+val('year'),month=+val('month'),day=+val('day');
+ const midnightUtc=Date.UTC(year,month-1,day)-7*60*60*1000;
+ const jobs=[];
+ for(const key of ['poncol','tawang']){
+  for(const x of schedules[key]){
+   const hm=x.time.split(':').map(Number);
+   let target=midnightUtc+(hm[0]*60+hm[1])*60000;
+   if(target<=now)target+=86400000;
+   if(target>now&&target<=now+86400000){
+    const stationName=key==='poncol'?'Semarang Poncol':'Semarang Tawang';
+    const before=target-120000;
+    if(before>now+5000)jobs.push({at:before,kind:'soon',train:x.name,station:stationName});
+    jobs.push({at:target,kind:'arrived',train:x.name,station:stationName});
+   }
+  }
+ }
+ const payload=JSON.stringify(jobs);
+ if(payload!==lastSchedulePayload){lastSchedulePayload=payload;AndroidRail.scheduleNotifications(payload);}
+}
 function splitRoute(route){const parts=String(route||'').split('→').map(x=>x.trim());return {origin:parts[0]||'Tidak diketahui',destination:parts[1]||'Tidak diketahui'}}
 function routeMarkup(route){const r=splitRoute(route);return '<div class="route-info"><div class="route-cell"><div class="route-label">STASIUN AWAL</div><div class="route-value">'+esc(r.origin)+'</div></div><div class="route-cell"><div class="route-label">STASIUN AKHIR</div><div class="route-value">'+esc(r.destination)+'</div></div></div>'}
 function splitTrain(n){const m=String(n).match(/^(.*?)\s+KA\s+(.+)$/i);return m?{title:'KA '+m[1],number:'Nomor kereta '+m[2]}:{title:String(n),number:'Nomor kereta —'}}
