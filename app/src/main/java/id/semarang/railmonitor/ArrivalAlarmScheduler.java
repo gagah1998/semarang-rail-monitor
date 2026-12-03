@@ -21,9 +21,12 @@ public final class ArrivalAlarmScheduler{
     String key=j.optString("kind")+"|"+j.optString("train")+"|"+j.optString("station")+"|"+at;
     int oldCode=key.hashCode()&0x7fffffff;
     Intent oldIntent=new Intent(context,ArrivalNotificationReceiver.class);
-    oldIntent.setAction("id.semarang.railmonitor.ARRIVAL."+oldCode);
     PendingIntent oldPi=PendingIntent.getBroadcast(context,oldCode,oldIntent,PendingIntent.FLAG_NO_CREATE|PendingIntent.FLAG_IMMUTABLE);
     if(oldPi!=null){am.cancel(oldPi);oldPi.cancel();}
+    Intent oldActionIntent=new Intent(context,ArrivalNotificationReceiver.class);
+    oldActionIntent.setAction("id.semarang.railmonitor.ARRIVAL."+oldCode);
+    PendingIntent oldActionPi=PendingIntent.getBroadcast(context,oldCode,oldActionIntent,PendingIntent.FLAG_NO_CREATE|PendingIntent.FLAG_IMMUTABLE);
+    if(oldActionPi!=null){am.cancel(oldActionPi);oldActionPi.cancel();}
     int batchCode=("BATCH|"+at).hashCode()&0x7fffffff;
     Intent batchIntent=new Intent(context,ArrivalNotificationReceiver.class);
     batchIntent.setAction(ACTION_PREFIX+at);
