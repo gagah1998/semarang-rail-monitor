@@ -139,7 +139,7 @@ tawang:[
 ["03:13","Brawijaya KA 51","Malang → Gambir",false],
 ["03:20","Gumarang KA 178","Pasar Senen → Surabaya Pasarturi",false]
 ].map(x=>({time:x[0],name:x[1],route:x[2],final:x[3]}))
-};let station='poncol',schedulePage=0;
+};if(window.AndroidRail&&AndroidRail.updateHomeWidget){AndroidRail.updateHomeWidget(JSON.stringify(schedules));}let station='poncol',schedulePage=0;
 const tz='Asia/Jakarta';
 function nowParts(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t)?.value||'00';return {hour:+g('hour'),minute:+g('minute'),second:+g('second')}}
 function tick(){const p=nowParts();document.getElementById('clock').textContent=[p.hour,p.minute,p.second].map(v=>String(v).padStart(2,'0')).join(':');document.getElementById('date').textContent=new Intl.DateTimeFormat('id-ID',{timeZone:tz,day:'numeric',month:'long',year:'numeric'}).format(new Date());render()}
