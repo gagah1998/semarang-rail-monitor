@@ -11,13 +11,8 @@
 html,body{width:100%;height:100%;margin:0;overflow:hidden}
 body{background:var(--bg);color:#f4f7fb;font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .app-header{position:relative;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top, 0px) + 16px) 16px 10px;border-bottom:1px solid #18263a}
-.brand{display:flex;align-items:center;gap:11px;width:100%;max-width:360px;margin:0 auto;height:78px}
-.brand-mark{width:70px;height:70px;flex:0 0 70px;display:block}
-.brand-mark svg{display:block;width:100%;height:100%}
-.brand-copy{min-width:0;display:flex;flex-direction:column;justify-content:center}
-.brand-name{font-size:21px;line-height:1.12;font-weight:850;letter-spacing:-.5px;color:#f6f8fc;white-space:nowrap}
-.brand-name span{display:block;color:#f18a24;font-size:22px}
-.brand-subtitle{font-size:9px;line-height:1.3;color:#b4c4d8;margin-top:5px;letter-spacing:.05px}
+.brand{display:flex;align-items:center;justify-content:center;width:100%;max-width:360px;margin:0 auto;height:62px;text-align:center}
+.brand-mark{display:none}.brand-copy{min-width:0;display:flex;align-items:center;justify-content:center}.brand-name{font-size:32px;line-height:1;font-weight:950;letter-spacing:-1.2px;color:#f6f8fc;white-space:nowrap;text-align:center}.brand-name span{display:none}.brand-subtitle{display:none}
 .content{min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 16px 28px}
 .content::-webkit-scrollbar{display:none}
 .clock-card{background:var(--panel);border-radius:17px;padding:18px 20px;margin-bottom:20px}.clock-label{font-size:12px;color:var(--muted)}.clock{font-size:34px;font-weight:850;margin:8px 0 5px;font-variant-numeric:tabular-nums}.date{font-size:13px;color:var(--muted)}
@@ -37,21 +32,10 @@ footer{text-align:center;color:#718096;font-size:11px;margin:16px 0 4px}
 </style>
 </head>
 <body>
-<header class="app-header"><div class="brand">
-<div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
-<rect width="108" height="108" rx="20" fill="#0b1b32"/>
-<path d="M10 62V48l15-13 15-11q4-3 11-3h26q8 0 14 10l7 14v20H10Z" fill="#f7fafd"/>
-<path d="M22 42 42 27h9v21H17zM56 27h19q6 0 10 8l6 13H56z" fill="#17395d"/>
-<path d="M10 55h88v9H10z" fill="#dce8f4"/>
-<path d="M9 67q43-9 90 0v6q-46-8-90 3z" fill="#f18a24"/>
-<g fill="#0b1b32"><circle cx="28" cy="69" r="6"/><circle cx="54" cy="69" r="6"/><circle cx="81" cy="69" r="6"/></g>
-<path d="M12 85h84v4H12zM18 89l4 7h3l-4-7zm21 0 4 7h3l-4-7zm23 0 4 7h3l-4-7zm22 0 4 7h3l-4-7z" fill="#78a4c9"/>
-</svg></div>
-<div class="brand-copy"><div class="brand-name">Semarang<span>Rail Monitor</span></div><div class="brand-subtitle">PANTAUAN KEDATANGAN KERETA<br>PONCOL &amp; TAWANG</div></div></div></header>
+<header class="app-header"><div class="brand"><div class="brand-copy"><div class="brand-name">SR Joss!</div></div></div></header>
 <main class="content">
 <section class="clock-card"><div class="clock-label">WAKTU SEKARANG · WIB</div><div id="clock" class="clock">--:--:--</div><div id="date" class="date">WIB</div></section>
 <button type="button" class="more-button" id="notificationButton" style="margin:-8px 0 10px">Aktifkan notifikasi kedatangan</button>
-<button type="button" class="more-button" id="testNotificationButton" style="margin:0 0 10px;background:#101b2d">Tes alarm 30 detik</button>
 <div id="notificationHint" style="font-size:11px;color:var(--muted);margin:-2px 2px 18px">Pengingat 2 menit sebelum dan saat jadwal tiba.</div><nav class="tabs"><button class="tab active" data-station="poncol">Semarang Poncol</button><button class="tab" data-station="tawang">Semarang Tawang</button></nav>
 <div class="section-title">KERETA BERIKUTNYA</div><section id="featured" class="empty"><strong>Jadwal belum dimuat</strong>Data kedatangan perlu dimasukkan terlebih dahulu.</section>
 <div class="section-title">JADWAL KEDATANGAN SELANJUTNYA</div><section id="upcoming" class="empty">Belum ada data jadwal untuk ditampilkan.</section>
@@ -194,7 +178,6 @@ const remaining=all.filter(x=>x.sec>now&&x!==current);u.className='';if(!remaini
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{station=b.dataset.station;scheduleExpanded=false;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()}));
 document.getElementById('notificationButton').addEventListener('click',()=>{if(window.AndroidRail&&AndroidRail.enableNotifications){document.getElementById('notificationHint').textContent='Sedang memeriksa izin notifikasi. Ikuti permintaan izin Android yang muncul.';AndroidRail.enableNotifications();}else{document.getElementById('notificationHint').textContent='Fitur notifikasi hanya tersedia di aplikasi Android.';}});
-document.getElementById('testNotificationButton').addEventListener('click',()=>{if(window.AndroidRail&&AndroidRail.scheduleTestNotification){AndroidRail.scheduleTestNotification();document.getElementById('notificationHint').textContent='Tes dijadwalkan 30 detik lagi. Biarkan aplikasi di latar belakang dan tunggu notifikasi TES PENGINGAT.';}else{document.getElementById('notificationHint').textContent='Tes alarm hanya tersedia di aplikasi Android.';}});
 tick();scheduleDeviceNotifications();setInterval(tick,1000);setInterval(scheduleDeviceNotifications,60000);
 </script>
 </body></html>
