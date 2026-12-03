@@ -175,7 +175,7 @@ public class MainActivity extends Activity {
     out.put("pendingJobs",arr.length());out.put("nextAt",next==Long.MAX_VALUE?0:next);
     out.put("nextTrain",name);out.put("nextStation",station);out.put("now",now);
     return out.toString();
-   }catch(Exception e){return "{\\"error\\":\\""+e.getMessage()+"\\"}";}
+   }catch(Exception e){return "{\"error\":\""+e.getMessage()+"\"}";}
   }
   @JavascriptInterface public void scheduleNotifications(String json){
    try{
