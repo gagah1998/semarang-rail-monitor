@@ -1,0 +1,32 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp" android:background="@drawable/widget_panel_bg">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingBottom="7dp">
+  <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="SR Joss! · KEDATANGAN" android:textColor="#FFFFFFFF" android:textSize="12sp" android:textStyle="bold" android:letterSpacing="0.06"/>
+  <TextView android:id="@+id/widget_clock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="WIB" android:textColor="#CCFFFFFF" android:textSize="10sp"/>
+ </LinearLayout>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/widget_row_bg" android:paddingHorizontal="10dp" android:paddingVertical="7dp">
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SEMARANG PONCOL" android:textColor="#FFD6F4E3" android:textSize="9sp" android:textStyle="bold" android:letterSpacing="0.08"/>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+   <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+    <TextView android:id="@+id/widget_poncol_train" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Memuat jadwal..." android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" android:maxLines="1"/>
+    <TextView android:id="@+id/widget_poncol_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Akan datang" android:textColor="#CFFFE2" android:textSize="10sp" android:maxLines="1"/>
+   </LinearLayout>
+   <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="end" android:orientation="vertical">
+    <TextView android:id="@+id/widget_poncol_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#9BF0BF" android:textSize="20sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/widget_poncol_countdown" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" " android:textColor="#D8F8E5" android:textSize="9sp"/>
+   </LinearLayout>
+  </LinearLayout>
+ </LinearLayout>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:background="@drawable/widget_row_bg" android:paddingHorizontal="10dp" android:paddingVertical="7dp" android:layout_marginTop="7dp">
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SEMARANG TAWANG" android:textColor="#FFD6F4E3" android:textSize="9sp" android:textStyle="bold" android:letterSpacing="0.08"/>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical" android:orientation="horizontal">
+   <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+    <TextView android:id="@+id/widget_tawang_train" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Memuat jadwal..." android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" android:maxLines="1"/>
+    <TextView android:id="@+id/widget_tawang_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Akan datang" android:textColor="#CFFFE2" android:textSize="10sp" android:maxLines="1"/>
+   </LinearLayout>
+   <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="end" android:orientation="vertical">
+    <TextView android:id="@+id/widget_tawang_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--:--" android:textColor="#9BF0BF" android:textSize="20sp" android:textStyle="bold"/>
+    <TextView android:id="@+id/widget_tawang_countdown" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" " android:textColor="#D8F8E5" android:textSize="9sp"/>
+   </LinearLayout>
+  </LinearLayout>
+ </LinearLayout>
+</LinearLayout>
