@@ -31,9 +31,9 @@ public class ArrivalNotificationReceiver extends BroadcastReceiver{
     JSONObject job=batch.getJSONObject(i);boolean arrived="arrived".equals(job.optString("kind"));hasArrived|=arrived;
     String train=job.optString("train","Kereta"),station=job.optString("station","stasiun tujuan");
     if(lines.length()>0)lines.append("\n");
-    lines.append(train).append(arrived?" dijadwalkan tiba di ":" tiba dalam 2 menit di ").append(station);
+    lines.append(train).append(arrived?" · jadwal tiba sekarang di ":" · diperkirakan tiba 2 menit lagi di ").append(station);
    }
-   String title;if(batch.length()==1){JSONObject first=batch.getJSONObject(0);String train=first.optString("train","Kereta");title=train+(hasArrived?" · jadwal tiba":" · tiba dalam 2 menit");}else{title="Pengingat kedatangan kereta ("+batch.length()+")";}
+   String title;if(batch.length()==1){JSONObject first=batch.getJSONObject(0);String train=first.optString("train","Kereta");title=train+(hasArrived?" · TIBA SEKARANG":" · 2 MENIT LAGI");}else{title="Pengingat kedatangan kereta ("+batch.length()+")";}
    Intent open=new Intent(context,MainActivity.class);open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
    PendingIntent content=PendingIntent.getActivity(context,9002,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
    int id=intent.getIntExtra("notification_id",(int)System.currentTimeMillis());
