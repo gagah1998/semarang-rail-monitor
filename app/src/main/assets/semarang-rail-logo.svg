@@ -1,17 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
-<title id="title">Semarang Rail Monitor</title><desc id="desc">Logo kereta dan tulisan Semarang Rail Monitor</desc>
-<defs><linearGradient id="badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#193e64"/><stop offset="1" stop-color="#0b1b31"/></linearGradient></defs>
-<rect x="8" y="8" width="264" height="264" rx="48" fill="url(#badge)" stroke="#315a80" stroke-width="5"/>
-<path d="M38 211h204" stroke="#f18a24" stroke-width="12" stroke-linecap="round"/>
-<path d="M54 236h174" stroke="#6f9fc7" stroke-width="6" stroke-linecap="round"/>
-<path d="M44 172l20-45q12-25 43-30h63q23 0 38 22l31 48v23H44z" fill="#f7fbff"/>
-<path d="M74 128q14-21 36-24v42H62zM121 104h45q17 0 28 20l13 22h-86z" fill="#244b70"/>
-<path d="M46 174h193l-15 20H55z" fill="#d9e6f2"/>
-<path d="M59 190h169" stroke="#f18a24" stroke-width="7"/>
-<circle cx="78" cy="194" r="10" fill="#10243c"/><circle cx="206" cy="194" r="10" fill="#10243c"/>
-<path d="M317 98V66q0-8 8-8h13v-12h12v12h13q8 0 8 8v32z" fill="#f3f7fc" opacity=".96"/>
-<text x="318" y="111" font-family="Arial,Helvetica,sans-serif" font-size="83" font-weight="700" fill="#f6f8fc">Semarang</text>
-<text x="318" y="194" font-family="Arial,Helvetica,sans-serif" font-size="78" font-weight="700" fill="#f18a24">Rail Monitor</text>
-<path d="M320 210q185-20 370 0" fill="none" stroke="#f18a24" stroke-width="7" stroke-linecap="round"/>
-<text x="320" y="257" font-family="Arial,Helvetica,sans-serif" font-size="29" fill="#b4c4d8" letter-spacing=".3">PANTAUAN KEDATANGAN KERETA  •  PONCOL &amp; TAWANG</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 220" role="img" aria-labelledby="title desc">
+<title id="title">Semarang Rail Monitor</title>
+<desc id="desc">Logo lokomotif dan nama Semarang Rail Monitor</desc>
+<defs>
+ <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#183f67"/><stop offset="1" stop-color="#091b32"/></linearGradient>
+</defs>
+<!-- Ikon kereta: satu lencana terpisah, tanpa ornamen di area tulisan -->
+<rect x="8" y="8" width="204" height="204" rx="38" fill="url(#badge)" stroke="#315a80" stroke-width="4"/>
+<!-- badan kereta penumpang dengan hidung lokomotif -->
+<path d="M29 132V103Q29 91 42 82L80 55Q91 47 109 47H147Q164 47 176 61L190 84Q196 91 196 105V137H29Z" fill="#F5F8FC"/>
+<!-- kaca depan dan jendela samping -->
+<path d="M48 91L86 62Q95 56 109 56V91H48Z" fill="#173d63"/>
+<path d="M119 56H146Q159 56 169 69L183 91H119Z" fill="#173d63"/>
+<path d="M35 102H190V113H35Z" fill="#D9E6F2"/>
+<!-- lampu dan garis livery -->
+<circle cx="42" cy="122" r="6" fill="#FFB84D"/>
+<circle cx="183" cy="122" r="6" fill="#FFB84D"/>
+<path d="M31 139H195L184 151H42Z" fill="#DCE8F4"/>
+<path d="M28 154Q108 140 197 154" fill="none" stroke="#F18A24" stroke-width="8" stroke-linecap="round"/>
+<!-- bogies / roda -->
+<circle cx="66" cy="151" r="8" fill="#10243B"/>
+<circle cx="161" cy="151" r="8" fill="#10243B"/>
+<!-- rel -->
+<path d="M35 177H185" stroke="#F18A24" stroke-width="7" stroke-linecap="round"/>
+<path d="M48 190H172" stroke="#78A4C9" stroke-width="5" stroke-linecap="round"/>
+<!-- wordmark -->
+<text x="248" y="91" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="700" fill="#F6F8FC">Semarang</text>
+<text x="248" y="165" font-family="Arial,Helvetica,sans-serif" font-size="72" font-weight="700" fill="#F18A24">Rail Monitor</text>
+<text x="251" y="202" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="500" letter-spacing=".2" fill="#B4C4D8">PANTAUAN KEDATANGAN KERETA  •  PONCOL &amp; TAWANG</text>
 </svg>
