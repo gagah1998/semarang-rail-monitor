@@ -39,7 +39,7 @@ public class MainActivity extends Activity {
    activateNotifications();
    return;
   }
-  if(web!=null)web.postDelayed(()->web.evaluateJavascript("if(typeof scheduleDeviceNotifications==='function')scheduleDeviceNotifications();",null),900);
+  if(web!=null)web.postDelayed(()->web.evaluateJavascript("if(typeof scheduleDeviceNotifications==='function'){lastSchedulePayload='';scheduleDeviceNotifications();}",null),900);
  }
  private boolean hasNotificationPermission(){
   return Build.VERSION.SDK_INT<33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)==PackageManager.PERMISSION_GRANTED;
