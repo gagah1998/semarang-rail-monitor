@@ -118,8 +118,65 @@ public class MainActivity extends Activity {
    }
   }
  }
+ private void scheduleTestNotification(){
+  if(!hasNotificationPermission()){
+   Toast.makeText(this,"Izin notifikasi belum aktif.",Toast.LENGTH_LONG).show();return;
+  }
+  NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
+  if(!nm.areNotificationsEnabled()){
+   Toast.makeText(this,"Notifikasi aplikasi diblokir di pengaturan.",Toast.LENGTH_LONG).show();return;
+  }
+  try{
+   long at=System.currentTimeMillis()+30000L;
+   org.json.JSONArray batch=new org.json.JSONArray();
+   org.json.JSONObject job=new org.json.JSONObject();
+   job.put("kind","soon");job.put("train","TES PENGINGAT");job.put("station","Semarang Poncol");
+   batch.put(job);
+   int code=90031;
+   Intent intent=new Intent(this,ArrivalNotificationReceiver.class);
+   intent.setAction("id.semarang.railmonitor.TEST_ALARM");
+   intent.putExtra("batch_json",batch.toString());intent.putExtra("notification_id",code);
+   PendingIntent pi=PendingIntent.getBroadcast(this,code,intent,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
+   AlarmManager am=(AlarmManager)getSystemService(ALARM_SERVICE);
+   if(Build.VERSION.SDK_INT>=31&&am.canScheduleExactAlarms()){
+    am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,at,pi);
+   }else{
+    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,at,pi);
+   }
+   Toast.makeText(this,"Tes alarm dijadwalkan 30 detik lagi.",Toast.LENGTH_LONG).show();
+   Log.i("RailMonitor","TEST alarm dijadwalkan pada "+at+" exact="+(Build.VERSION.SDK_INT<31||am.canScheduleExactAlarms()));
+  }catch(Exception e){
+   Log.e("RailMonitor","Gagal menjadwalkan tes alarm",e);
+   Toast.makeText(this,"Gagal menjadwalkan tes alarm: "+e.getMessage(),Toast.LENGTH_LONG).show();
+  }
+ }
  private class RailBridge{
   @JavascriptInterface public void enableNotifications(){runOnUiThread(()->requestNotificationPermissionOrSettings());}
+  @JavascriptInterface public void scheduleTestNotification(){runOnUiThread(()->MainActivity.this.scheduleTestNotification());}
+  @JavascriptInterface public String getNotificationStatus(){
+   try{
+    boolean exact=Build.VERSION.SDK_INT<31||((AlarmManager)getSystemService(ALARM_SERVICE)).canScheduleExactAlarms();
+    NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
+    String channel="not-applicable";
+    if(Build.VERSION.SDK_INT>=26){
+     NotificationChannel ch=nm.getNotificationChannel(CHANNEL_ID);
+     channel=ch==null?"missing":String.valueOf(ch.getImportance());
+    }
+    String jobs=getSharedPreferences(PREFS,MODE_PRIVATE).getString("pending_jobs","[]");
+    org.json.JSONArray arr=new org.json.JSONArray(jobs);
+    long now=System.currentTimeMillis(),next=Long.MAX_VALUE;String name="",station="";
+    for(int i=0;i<arr.length();i++){
+     org.json.JSONObject j=arr.getJSONObject(i);long at=j.optLong("at",0);
+     if(at>now&&at<next){next=at;name=j.optString("train");station=j.optString("station");}
+    }
+    org.json.JSONObject out=new org.json.JSONObject();
+    out.put("permission",hasNotificationPermission());out.put("appEnabled",nm.areNotificationsEnabled());
+    out.put("channelImportance",channel);out.put("exactAlarm",exact);
+    out.put("pendingJobs",arr.length());out.put("nextAt",next==Long.MAX_VALUE?0:next);
+    out.put("nextTrain",name);out.put("nextStation",station);out.put("now",now);
+    return out.toString();
+   }catch(Exception e){return "{\\"error\\":\\""+e.getMessage()+"\\"}";}
+  }
   @JavascriptInterface public void scheduleNotifications(String json){
    try{
     getSharedPreferences(PREFS,MODE_PRIVATE).edit().putString("pending_jobs",json).apply();
