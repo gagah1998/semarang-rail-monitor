@@ -1,8 +1,10 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#F7FBFF" android:pathData="M19,55 L27,36 Q31,27 43,27 H67 Q78,27 85,39 L94,55 V68 H19 Z"/>
-    <path android:fillColor="#21496F" android:pathData="M31,39 Q36,32 45,32 V52 H25 Z M49,32 H66 Q74,32 80,43 L85,52 H49 Z"/>
-    <path android:fillColor="#DCE9F7" android:pathData="M18,58 H95 L89,69 H24 Z"/>
-    <path android:fillColor="#FF8A18" android:pathData="M14,75 Q52,62 96,74 L96,79 Q54,70 14,82 Z"/>
-    <path android:fillColor="#0B2340" android:pathData="M29,66 A6,6 0,1 0,41 66 A6,6 0,1 0,29 66 M72,66 A6,6 0,1 0,84 66 A6,6 0,1 0,72 66"/>
-    <path android:fillColor="#8FB2D3" android:pathData="M18,88 H92 V91 H18 Z M25,91 L29,98 H32 L29,91 Z M45,91 L49,98 H52 L49,91 Z M66,91 L70,98 H73 L70,91 Z M85,91 L89,98 H92 L89,91 Z"/>
+    <!-- Side-profile passenger locomotive, unmistakably a train -->
+    <path android:fillColor="#F5F8FC" android:pathData="M12,62 L12,47 Q12,42 17,38 L38,22 Q43,18 52,18 H69 Q78,18 84,27 L94,43 Q97,47 97,54 V66 H12 Z"/>
+    <path android:fillColor="#173D63" android:pathData="M23,40 L40,27 Q44,24 51,24 V43 H20 Z M56,24 H68 Q75,24 80,32 L87,43 H56 Z"/>
+    <path android:fillColor="#DCE8F4" android:pathData="M13,58 H96 V65 H13 Z"/>
+    <path android:fillColor="#F18A24" android:pathData="M11,69 Q54,58 98,69 V75 Q53,66 11,77 Z"/>
+    <path android:fillColor="#0B1B32" android:pathData="M25,66 A7,7 0,1 0,39 66 A7,7 0,1 0,25 66 M70,66 A7,7 0,1 0,84 66 A7,7 0,1 0,70 66"/>
+    <path android:fillColor="#FFB84D" android:pathData="M15,51 A3,3 0,1 0,21 51 A3,3 0,1 0,15 51 M89,51 A3,3 0,1 0,95 51 A3,3 0,1 0,89 51"/>
+    <path android:fillColor="#78A4C9" android:pathData="M15,85 H93 V89 H15 Z M23,89 L27,96 H31 L27,89 Z M45,89 L49,96 H53 L49,89 Z M68,89 L72,96 H76 L72,89 Z M85,89 L89,96 H93 L89,89 Z"/>
 </vector>
