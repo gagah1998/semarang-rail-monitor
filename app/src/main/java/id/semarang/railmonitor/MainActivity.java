@@ -35,6 +35,10 @@ public class MainActivity extends Activity {
  }
  @Override protected void onResume(){
   super.onResume();
+  if(getSharedPreferences(PREFS,MODE_PRIVATE).getBoolean("pending_activation",false)&&hasNotificationPermission()){
+   activateNotifications();
+   return;
+  }
   if(web!=null)web.postDelayed(()->web.evaluateJavascript("if(typeof scheduleDeviceNotifications==='function')scheduleDeviceNotifications();",null),900);
  }
  private boolean hasNotificationPermission(){
@@ -85,6 +89,7 @@ public class MainActivity extends Activity {
   }
  }
  private void activateNotifications(){
+  getSharedPreferences(PREFS,MODE_PRIVATE).edit().putBoolean("pending_activation",false).apply();
   createNotificationChannel(); showActivationNotification();
   if(hasNotificationPermission()){
    if(web!=null)web.post(()->web.evaluateJavascript("if(typeof scheduleDeviceNotifications==='function')scheduleDeviceNotifications();",null));
@@ -96,9 +101,10 @@ public class MainActivity extends Activity {
   boolean asked=getSharedPreferences(PREFS,MODE_PRIVATE).getBoolean("notification_permission_asked",false);
   boolean explain=shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS);
   if(!asked||explain){
-   getSharedPreferences(PREFS,MODE_PRIVATE).edit().putBoolean("notification_permission_asked",true).apply();
+   getSharedPreferences(PREFS,MODE_PRIVATE).edit().putBoolean("notification_permission_asked",true).putBoolean("pending_activation",true).apply();
    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},REQUEST_NOTIFICATIONS);
   }else{
+   getSharedPreferences(PREFS,MODE_PRIVATE).edit().putBoolean("pending_activation",true).apply();
    Toast.makeText(this,"Izin notifikasi pernah ditolak. Aktifkan dari Pengaturan aplikasi.",Toast.LENGTH_LONG).show();openAppNotificationSettings();
   }
  }
@@ -106,7 +112,10 @@ public class MainActivity extends Activity {
   super.onRequestPermissionsResult(requestCode,permissions,results);
   if(requestCode==REQUEST_NOTIFICATIONS){
    if(results.length>0&&results[0]==PackageManager.PERMISSION_GRANTED)activateNotifications();
-   else Toast.makeText(this,"Izin notifikasi ditolak. Pengingat tidak dapat ditampilkan sebelum izin diaktifkan.",Toast.LENGTH_LONG).show();
+   else {
+    getSharedPreferences(PREFS,MODE_PRIVATE).edit().putBoolean("pending_activation",false).apply();
+    Toast.makeText(this,"Izin notifikasi ditolak. Pengingat tidak dapat ditampilkan sebelum izin diaktifkan.",Toast.LENGTH_LONG).show();
+   }
   }
  }
  private class RailBridge{
