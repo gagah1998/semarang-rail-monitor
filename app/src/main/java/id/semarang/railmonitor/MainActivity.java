@@ -119,41 +119,8 @@ public class MainActivity extends Activity {
    }
   }
  }
- private void scheduleTestNotification(){
-  if(!hasNotificationPermission()){
-   Toast.makeText(this,"Izin notifikasi belum aktif.",Toast.LENGTH_LONG).show();return;
-  }
-  NotificationManager nm=(NotificationManager)getSystemService(NOTIFICATION_SERVICE);
-  if(!nm.areNotificationsEnabled()){
-   Toast.makeText(this,"Notifikasi aplikasi diblokir di pengaturan.",Toast.LENGTH_LONG).show();return;
-  }
-  try{
-   long at=System.currentTimeMillis()+30000L;
-   org.json.JSONArray batch=new org.json.JSONArray();
-   org.json.JSONObject job=new org.json.JSONObject();
-   job.put("kind","soon");job.put("train","TES PENGINGAT");job.put("station","Semarang Poncol");
-   batch.put(job);
-   int code=90031;
-   Intent intent=new Intent(this,ArrivalNotificationReceiver.class);
-   intent.setAction("id.semarang.railmonitor.TEST_ALARM");
-   intent.putExtra("batch_json",batch.toString());intent.putExtra("notification_id",code);
-   PendingIntent pi=PendingIntent.getBroadcast(this,code,intent,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
-   AlarmManager am=(AlarmManager)getSystemService(ALARM_SERVICE);
-   if(Build.VERSION.SDK_INT>=31&&am.canScheduleExactAlarms()){
-    am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,at,pi);
-   }else{
-    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP,at,pi);
-   }
-   Toast.makeText(this,"Tes alarm dijadwalkan 30 detik lagi.",Toast.LENGTH_LONG).show();
-   Log.i("RailMonitor","TEST alarm dijadwalkan pada "+at+" exact="+(Build.VERSION.SDK_INT<31||am.canScheduleExactAlarms()));
-  }catch(Exception e){
-   Log.e("RailMonitor","Gagal menjadwalkan tes alarm",e);
-   Toast.makeText(this,"Gagal menjadwalkan tes alarm: "+e.getMessage(),Toast.LENGTH_LONG).show();
-  }
- }
  private class RailBridge{
   @JavascriptInterface public void enableNotifications(){runOnUiThread(()->requestNotificationPermissionOrSettings());}
-  @JavascriptInterface public void scheduleTestNotification(){runOnUiThread(()->MainActivity.this.scheduleTestNotification());}
   @JavascriptInterface public String getNotificationStatus(){
    try{
     boolean exact=Build.VERSION.SDK_INT<31||((AlarmManager)getSystemService(ALARM_SERVICE)).canScheduleExactAlarms();
