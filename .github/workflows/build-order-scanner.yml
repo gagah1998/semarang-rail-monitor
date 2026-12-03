@@ -1,0 +1,47 @@
+name: Build Order Scanner APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "order-scanner-source.zip.b64"
+      - ".github/workflows/build-order-scanner.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Decode Android project
+        run: |
+          base64 -d order-scanner-source.zip.b64 > order-scanner-source.zip
+          unzip -q order-scanner-source.zip -d .
+          test -f OrderScanner/gradlew || true
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build debug APK
+        working-directory: OrderScanner
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Order-Scanner-APK
+          path: OrderScanner/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
