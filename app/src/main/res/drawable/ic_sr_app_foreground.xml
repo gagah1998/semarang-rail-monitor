@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+<!-- Distinctive front-facing commuter train emblem -->
+<path android:fillColor="#FFFFFF" android:pathData="M27,70V39Q27,25 41,22Q54,19 67,22Q81,25 81,39V70Q81,78 72,82L66,85H42L36,82Q27,78 27,70Z"/>
+<path android:fillColor="#07583D" android:pathData="M35,39Q35,30 44,29H64Q73,30 73,39V51H35Z"/>
+<path android:fillColor="#A9EBC9" android:pathData="M40,36Q40,33 45,33H63Q68,33 68,36V46H40Z"/>
+<path android:fillColor="#38C987" android:pathData="M35,55H73V64H35Z"/>
+<path android:fillColor="#07583D" android:pathData="M41,69A5,5 0,1 0,51 69A5,5 0,1 0,41 69 M57,69A5,5 0,1 0,67 69A5,5 0,1 0,57 69"/>
+<path android:fillColor="#B8F2D1" android:pathData="M21,84H87V88H21Z"/>
+<path android:fillColor="#FFFFFF" android:pathData="M31,88H35L29,96H25Z M73,88H77L83,96H79Z"/>
+<path android:fillColor="#B6EFCA" android:pathData="M18,98H90V101H18Z"/>
+</vector>
