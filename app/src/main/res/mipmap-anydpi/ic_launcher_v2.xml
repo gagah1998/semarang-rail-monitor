@@ -5,4 +5,5 @@
  <path android:fillColor="#DCE8F4" android:pathData="M10,55 H98 V64 H10 Z"/>
  <path android:fillColor="#F18A24" android:pathData="M9,67 Q52,58 99,67 V73 Q53,65 9,76 Z"/>
  <path android:fillColor="#78A4C9" android:pathData="M12,85 H96 V89 H12 Z M18,89 L22,96 H25 L21,89 Z M39,89 L43,96 H46 L42,89 Z M62,89 L66,96 H69 L65,89 Z M84,89 L88,96 H91 L87,89 Z"/>
+    </group>
 </vector>
