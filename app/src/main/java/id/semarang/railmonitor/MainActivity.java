@@ -120,6 +120,10 @@ public class MainActivity extends Activity {
   }
  }
  private class RailBridge{
+  @JavascriptInterface public void updateHomeWidget(String json){
+   try{getSharedPreferences(PREFS,MODE_PRIVATE).edit().putString("widget_schedules",json).apply();SrJossWidgetProvider.refreshAll(MainActivity.this);}
+   catch(Exception e){Log.e("RailMonitor","Gagal memperbarui widget",e);}
+  }
   @JavascriptInterface public void enableNotifications(){runOnUiThread(()->requestNotificationPermissionOrSettings());}
   @JavascriptInterface public String getNotificationStatus(){
    try{
