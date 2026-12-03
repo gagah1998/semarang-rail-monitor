@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Semarang Rail Monitor</string>
+    <string name="widget_description">Kedatangan kereta Semarang Poncol dan Tawang</string>
 </resources>
