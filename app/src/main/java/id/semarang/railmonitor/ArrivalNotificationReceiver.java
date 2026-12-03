@@ -33,7 +33,7 @@ public class ArrivalNotificationReceiver extends BroadcastReceiver{
     if(lines.length()>0)lines.append("\n");
     lines.append(train).append(arrived?" dijadwalkan tiba di ":" tiba dalam 2 menit di ").append(station);
    }
-   String title=batch.length()>1?"Pengingat kedatangan kereta":(hasArrived?"Jadwal kedatangan kereta":"Kereta tiba dalam 2 menit");
+   String title;if(batch.length()==1){JSONObject first=batch.getJSONObject(0);String train=first.optString("train","Kereta");title=train+(hasArrived?" · jadwal tiba":" · tiba dalam 2 menit");}else{title="Pengingat kedatangan kereta ("+batch.length()+")";}
    Intent open=new Intent(context,MainActivity.class);open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TOP);
    PendingIntent content=PendingIntent.getActivity(context,9002,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
    int id=intent.getIntExtra("notification_id",(int)System.currentTimeMillis());
